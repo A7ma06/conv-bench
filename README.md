@@ -26,7 +26,13 @@ The microkernel keeps the 6×16 C tile in **12 ymm registers**. Each `k` step do
 
 ## Results
 
-**Platform:** 2 vCPU Intel Xeon (cloud VM), GCC `-O3 -march=native`, AVX2, batch 1
+| Platform | |
+|---|---|
+| CPU | Intel Xeon @ 2.30 GHz, 2 vCPU (cloud VM), AVX2 + FMA (AVX-512 present, unused) |
+| Cache | 48 KiB L1d and 2 MiB L2 per core |
+| Compiler | GCC 13.3, `-O3 -march=native -mprefer-vector-width=256`, OpenMP |
+| Build | CMake 3.28, Release |
+| Workload | fp32, batch 1, NCHW |
 
 | Layer | GEMM (M×N×K) | Naive | Packed 1T | Packed 2T | Speed-up |
 |---|---|---:|---:|---:|---:|
@@ -111,6 +117,24 @@ python3 scripts/plot_results.py results
 | `src/main.cpp` | timing, verification, CSV output |
 | `scripts/` | OpenBLAS baseline, plots |
 | `results/` | CSVs, log, figures |
+
+## Limitations
+
+**What didn't work**
+
+| Attempt | Result | Why |
+|---|---|---|
+| Microkernel accumulators as `__m256 c[6][2]` | ~25% slower | GCC spilled the array to the stack every `k` step (`objdump` showed 12 extra stores). Named variables fixed it. |
+| Threads split by columns only | res5 GEMM ~1.3× slower | N = 49 gives 4 column tiles, so 2 threads split them unevenly. Splitting along the larger dimension fixed it. |
+
+**Known limits**
+
+- im2col is materialised: 24–30% of runtime on conv1/res2, plus 9× the input memory for 3×3 layers.
+- Small M (conv1, res2) reuses each packed B panel only 64 times, so packing cost stays high (57–65% of OpenBLAS).
+- Edge tiles go through a scratch buffer. res5 wastes about 1/4 of its FMAs on a 1-column tile.
+- AVX2 only. The CPU supports AVX-512, which could double the peak.
+- Shared cloud VM: run-to-run variation of around 10%, worst on the early layers.
+- fp32, batch 1, NCHW only. No padding variants, int8 or bf16.
 
 ## Next
 
