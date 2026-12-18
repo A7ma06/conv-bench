@@ -1,0 +1,54 @@
+FMA peak  122.3 GFLOP/s (1T)  242.9 GFLOP/s (2T)
+Triad BW  10.8 GB/s (1T)  20.0 GB/s (2T)
+
+conv1_7x7_s2  GEMM 64x12544x147  236 MFLOP  AI 61 FLOP/B
+  naive                       134.04 ms     1.76 GFLOP/s  err 0.0e+00
+  reordered                    30.37 ms     7.77 GFLOP/s  err 0.0e+00
+  im2col+blocked               13.21 ms    17.87 GFLOP/s  err 0.0e+00
+  im2col+packed_avx2            7.40 ms    31.90 GFLOP/s  err 0.0e+00
+  im2col+packed_avx2_omp        4.19 ms    56.34 GFLOP/s  err 0.0e+00
+  gemm_only_packed_avx2         5.37 ms    43.97 GFLOP/s  err 0.0e+00
+  gemm_only_packed_avx2_omp     3.01 ms    78.30 GFLOP/s  err 0.0e+00
+  im2col_only                   1.78 ms     0.00 GFLOP/s  err 0.0e+00
+
+res2_3x3  GEMM 64x3136x576  231 MFLOP  AI 132 FLOP/B
+  naive                       130.22 ms     1.78 GFLOP/s  err 0.0e+00
+  reordered                    13.93 ms    16.59 GFLOP/s  err 0.0e+00
+  im2col+blocked               12.51 ms    18.48 GFLOP/s  err 0.0e+00
+  im2col+packed_avx2            5.85 ms    39.51 GFLOP/s  err 9.5e-07
+  im2col+packed_avx2_omp        2.95 ms    78.39 GFLOP/s  err 9.5e-07
+  gemm_only_packed_avx2         4.24 ms    54.49 GFLOP/s  err 9.5e-07
+  gemm_only_packed_avx2_omp     2.14 ms   107.82 GFLOP/s  err 9.5e-07
+  im2col_only                   1.74 ms     0.00 GFLOP/s  err 0.0e+00
+
+res3_3x3  GEMM 128x784x1152  231 MFLOP  AI 166 FLOP/B
+  naive                       123.11 ms     1.88 GFLOP/s  err 0.0e+00
+  reordered                    21.04 ms    10.99 GFLOP/s  err 0.0e+00
+  im2col+blocked               11.03 ms    20.96 GFLOP/s  err 0.0e+00
+  im2col+packed_avx2            3.55 ms    65.05 GFLOP/s  err 1.5e-06
+  im2col+packed_avx2_omp        1.93 ms   120.10 GFLOP/s  err 1.5e-06
+  gemm_only_packed_avx2         2.66 ms    86.84 GFLOP/s  err 1.5e-06
+  gemm_only_packed_avx2_omp     1.36 ms   170.40 GFLOP/s  err 1.5e-06
+  im2col_only                   0.96 ms     0.00 GFLOP/s  err 0.0e+00
+
+res4_3x3  GEMM 256x196x2304  231 MFLOP  AI 84 FLOP/B
+  naive                       119.43 ms     1.94 GFLOP/s  err 0.0e+00
+  reordered                    44.49 ms     5.20 GFLOP/s  err 0.0e+00
+  im2col+blocked               10.02 ms    23.09 GFLOP/s  err 0.0e+00
+  im2col+packed_avx2            2.95 ms    78.40 GFLOP/s  err 2.1e-06
+  im2col+packed_avx2_omp        1.62 ms   142.92 GFLOP/s  err 2.1e-06
+  gemm_only_packed_avx2         2.48 ms    93.19 GFLOP/s  err 2.1e-06
+  gemm_only_packed_avx2_omp     1.54 ms   150.16 GFLOP/s  err 2.1e-06
+  im2col_only                   0.40 ms     0.00 GFLOP/s  err 0.0e+00
+
+res5_3x3  GEMM 512x49x4608  231 MFLOP  AI 24 FLOP/B
+  naive                       119.31 ms     1.94 GFLOP/s  err 0.0e+00
+  reordered                    71.93 ms     3.21 GFLOP/s  err 0.0e+00
+  im2col+blocked               12.65 ms    18.27 GFLOP/s  err 0.0e+00
+  im2col+packed_avx2            3.77 ms    61.30 GFLOP/s  err 3.1e-06
+  im2col+packed_avx2_omp        1.92 ms   120.39 GFLOP/s  err 3.1e-06
+  gemm_only_packed_avx2         3.57 ms    64.81 GFLOP/s  err 3.1e-06
+  gemm_only_packed_avx2_omp     2.03 ms   113.94 GFLOP/s  err 3.1e-06
+  im2col_only                   0.22 ms     0.00 GFLOP/s  err 0.0e+00
+
+All variants match naive (rel err < 1e-4)

@@ -1,0 +1,11 @@
+layer,variant,threads,ms,gflops
+conv1_7x7_s2,openblas_sgemm,1,3.0525,77.322
+res2_3x3,openblas_sgemm,1,2.7696,83.480
+res3_3x3,openblas_sgemm,1,2.4191,95.575
+res4_3x3,openblas_sgemm,1,2.3293,99.263
+res5_3x3,openblas_sgemm,1,2.9150,79.318
+conv1_7x7_s2,openblas_sgemm,2,1.4626,161.374
+res2_3x3,openblas_sgemm,2,1.3935,165.921
+res3_3x3,openblas_sgemm,2,1.3219,174.915
+res4_3x3,openblas_sgemm,2,1.3475,171.581
+res5_3x3,openblas_sgemm,2,2.0349,113.622
